@@ -1,0 +1,342 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="GoldChanceModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="C_Id" />
+          </Key>
+          <Property Name="C_Id" Type="int" Nullable="false" />
+          <Property Name="C_Name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Order">
+          <Key>
+            <PropertyRef Name="O_Id" />
+          </Key>
+          <Property Name="O_Id" Type="int" Nullable="false" />
+          <Property Name="O_Quantity" Type="int" />
+          <Property Name="O_Date" Type="nvarchar" MaxLength="50" />
+          <Property Name="O_PriceTotal" Type="numeric" Precision="7" Scale="2" />
+          <Property Name="U_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Order-details">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="O_Id" Type="int" Nullable="false" />
+          <Property Name="P_Code" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" />
+          <Property Name="PriceTotal" Type="numeric" Precision="7" Scale="2" />
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="P_Code" />
+          </Key>
+          <Property Name="P_Code" Type="int" Nullable="false" />
+          <Property Name="P_Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="P_Price" Type="numeric" Precision="7" Scale="2" />
+          <Property Name="P_Size" Type="nvarchar" MaxLength="50" />
+          <Property Name="P_Description" Type="nvarchar" MaxLength="50" />
+          <Property Name="C_Id" Type="int" Nullable="false" />
+          <Property Name="P_Quantity" Type="int" />
+        </EntityType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="U_Name" />
+          </Key>
+          <Property Name="U_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="U_Password" Type="nvarchar" MaxLength="50" />
+          <Property Name="U_Phone" Type="nvarchar" MaxLength="50" />
+          <Property Name="U_Address" Type="nvarchar" MaxLength="100" />
+          <Property Name="U_Email" Type="nvarchar" MaxLength="50" />
+          <Property Name="U_Gender" Type="nchar" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="Visa">
+          <Key>
+            <PropertyRef Name="V_Id" />
+          </Key>
+          <Property Name="V_Id" Type="int" Nullable="false" />
+          <Property Name="V_Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="V_Date" Type="nvarchar" MaxLength="50" />
+          <Property Name="U_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Order_ToTable">
+          <End Role="User" Type="Self.User" Multiplicity="1" />
+          <End Role="Order" Type="Self.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="U_Name" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="U_Name" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_ToTable">
+          <End Role="Category" Type="Self.Category" Multiplicity="1" />
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category">
+              <PropertyRef Name="C_Id" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="C_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Visa_ToTable">
+          <End Role="User" Type="Self.User" Multiplicity="1" />
+          <End Role="Visa" Type="Self.Visa" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="U_Name" />
+            </Principal>
+            <Dependent Role="Visa">
+              <PropertyRef Name="U_Name" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GoldChanceModelStoreContainer">
+          <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Order" EntityType="Self.Order" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Order-details" EntityType="Self.Order-details" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="User" EntityType="Self.User" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Visa" EntityType="Self.Visa" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Order_ToTable" Association="Self.FK_Order_ToTable">
+            <End Role="User" EntitySet="User" />
+            <End Role="Order" EntitySet="Order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_ToTable" Association="Self.FK_Product_ToTable">
+            <End Role="Category" EntitySet="Category" />
+            <End Role="Product" EntitySet="Product" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Visa_ToTable" Association="Self.FK_Visa_ToTable">
+            <End Role="User" EntitySet="User" />
+            <End Role="Visa" EntitySet="Visa" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GoldChanceModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="C_Id" />
+          </Key>
+          <Property Name="C_Id" Type="Int32" Nullable="false" />
+          <Property Name="C_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_Product_ToTable" FromRole="Category" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="Order">
+          <Key>
+            <PropertyRef Name="O_Id" />
+          </Key>
+          <Property Name="O_Id" Type="Int32" Nullable="false" />
+          <Property Name="O_Quantity" Type="Int32" />
+          <Property Name="O_Date" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="O_PriceTotal" Type="Decimal" Precision="7" Scale="2" />
+          <Property Name="U_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="User" Relationship="Self.FK_Order_ToTable" FromRole="Order" ToRole="User" />
+        </EntityType>
+        <EntityType Name="Order_details">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="O_Id" Type="Int32" Nullable="false" />
+          <Property Name="P_Code" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" />
+          <Property Name="PriceTotal" Type="Decimal" Precision="7" Scale="2" />
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="P_Code" />
+          </Key>
+          <Property Name="P_Code" Type="Int32" Nullable="false" />
+          <Property Name="P_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="P_Price" Type="Decimal" Precision="7" Scale="2" />
+          <Property Name="P_Size" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="P_Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="C_Id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Category" Relationship="Self.FK_Product_ToTable" FromRole="Product" ToRole="Category" />
+          <Property Name="P_Quantity" Type="Int32" />
+        </EntityType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="U_Name" />
+          </Key>
+          <Property Name="U_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="U_Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="U_Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="U_Address" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="U_Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="U_Gender" Type="String" MaxLength="1" FixedLength="true" Unicode="true" />
+          <NavigationProperty Name="Order" Relationship="Self.FK_Order_ToTable" FromRole="User" ToRole="Order" />
+          <NavigationProperty Name="Visa" Relationship="Self.FK_Visa_ToTable" FromRole="User" ToRole="Visa" />
+        </EntityType>
+        <EntityType Name="Visa">
+          <Key>
+            <PropertyRef Name="V_Id" />
+          </Key>
+          <Property Name="V_Id" Type="Int32" Nullable="false" />
+          <Property Name="V_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="V_Date" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="U_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="User" Relationship="Self.FK_Visa_ToTable" FromRole="Visa" ToRole="User" />
+        </EntityType>
+        <Association Name="FK_Product_ToTable">
+          <End Role="Category" Type="Self.Category" Multiplicity="1" />
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category">
+              <PropertyRef Name="C_Id" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="C_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_ToTable">
+          <End Role="User" Type="Self.User" Multiplicity="1" />
+          <End Role="Order" Type="Self.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="U_Name" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="U_Name" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Visa_ToTable">
+          <End Role="User" Type="Self.User" Multiplicity="1" />
+          <End Role="Visa" Type="Self.Visa" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="U_Name" />
+            </Principal>
+            <Dependent Role="Visa">
+              <PropertyRef Name="U_Name" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GoldChanceEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Category" EntityType="Self.Category" />
+          <EntitySet Name="Order" EntityType="Self.Order" />
+          <EntitySet Name="Order_details" EntityType="Self.Order_details" />
+          <EntitySet Name="Product" EntityType="Self.Product" />
+          <EntitySet Name="User" EntityType="Self.User" />
+          <EntitySet Name="Visa" EntityType="Self.Visa" />
+          <AssociationSet Name="FK_Product_ToTable" Association="Self.FK_Product_ToTable">
+            <End Role="Category" EntitySet="Category" />
+            <End Role="Product" EntitySet="Product" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_ToTable" Association="Self.FK_Order_ToTable">
+            <End Role="User" EntitySet="User" />
+            <End Role="Order" EntitySet="Order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Visa_ToTable" Association="Self.FK_Visa_ToTable">
+            <End Role="User" EntitySet="User" />
+            <End Role="Visa" EntitySet="Visa" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GoldChanceModelStoreContainer" CdmEntityContainer="GoldChanceEntities">
+          <EntitySetMapping Name="Category">
+            <EntityTypeMapping TypeName="GoldChanceModel.Category">
+              <MappingFragment StoreEntitySet="Category">
+                <ScalarProperty Name="C_Id" ColumnName="C_Id" />
+                <ScalarProperty Name="C_Name" ColumnName="C_Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Order">
+            <EntityTypeMapping TypeName="GoldChanceModel.Order">
+              <MappingFragment StoreEntitySet="Order">
+                <ScalarProperty Name="O_Id" ColumnName="O_Id" />
+                <ScalarProperty Name="O_Quantity" ColumnName="O_Quantity" />
+                <ScalarProperty Name="O_Date" ColumnName="O_Date" />
+                <ScalarProperty Name="O_PriceTotal" ColumnName="O_PriceTotal" />
+                <ScalarProperty Name="U_Name" ColumnName="U_Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Order_details">
+            <EntityTypeMapping TypeName="GoldChanceModel.Order_details">
+              <MappingFragment StoreEntitySet="Order-details">
+                <ScalarProperty Name="O_Id" ColumnName="O_Id" />
+                <ScalarProperty Name="P_Code" ColumnName="P_Code" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="PriceTotal" ColumnName="PriceTotal" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Product">
+            <EntityTypeMapping TypeName="GoldChanceModel.Product">
+              <MappingFragment StoreEntitySet="Product">
+                <ScalarProperty Name="P_Quantity" ColumnName="P_Quantity" />
+                <ScalarProperty Name="P_Code" ColumnName="P_Code" />
+                <ScalarProperty Name="P_Name" ColumnName="P_Name" />
+                <ScalarProperty Name="P_Price" ColumnName="P_Price" />
+                <ScalarProperty Name="P_Size" ColumnName="P_Size" />
+                <ScalarProperty Name="P_Description" ColumnName="P_Description" />
+                <ScalarProperty Name="C_Id" ColumnName="C_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="User">
+            <EntityTypeMapping TypeName="GoldChanceModel.User">
+              <MappingFragment StoreEntitySet="User">
+                <ScalarProperty Name="U_Name" ColumnName="U_Name" />
+                <ScalarProperty Name="U_Password" ColumnName="U_Password" />
+                <ScalarProperty Name="U_Phone" ColumnName="U_Phone" />
+                <ScalarProperty Name="U_Address" ColumnName="U_Address" />
+                <ScalarProperty Name="U_Email" ColumnName="U_Email" />
+                <ScalarProperty Name="U_Gender" ColumnName="U_Gender" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Visa">
+            <EntityTypeMapping TypeName="GoldChanceModel.Visa">
+              <MappingFragment StoreEntitySet="Visa">
+                <ScalarProperty Name="V_Id" ColumnName="V_Id" />
+                <ScalarProperty Name="V_Name" ColumnName="V_Name" />
+                <ScalarProperty Name="V_Date" ColumnName="V_Date" />
+                <ScalarProperty Name="U_Name" ColumnName="U_Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

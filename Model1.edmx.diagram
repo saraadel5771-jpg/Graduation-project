@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c61f3e33efaa46a4ae964eb4063d80d4" Name="Diagram1" ZoomLevel="71">
+        <EntityTypeShape EntityType="GoldChanceModel.Category" Width="1.5" PointX="5.75" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GoldChanceModel.Order" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GoldChanceModel.Order_details" Width="1.5" PointX="5.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GoldChanceModel.Product" Width="1.5" PointX="8" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="GoldChanceModel.User" Width="1.5" PointX="0.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GoldChanceModel.Visa" Width="1.5" PointX="3" PointY="4" IsExpanded="true" />
+        <AssociationConnector Association="GoldChanceModel.FK_Product_ToTable" ManuallyRouted="false" />
+        <AssociationConnector Association="GoldChanceModel.FK_Order_ToTable" ManuallyRouted="false" />
+        <AssociationConnector Association="GoldChanceModel.FK_Visa_ToTable" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
